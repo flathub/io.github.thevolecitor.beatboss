@@ -164,12 +164,14 @@ modules:
         "$f")" ] && ln -s "$f" "/app/lib/$(basename "$f")"; done
       - ln -s /app/beatboss/beatboss /app/bin/beatboss
       - install -Dm644 flatpak/io.github.thevolecitor.beatboss.desktop /app/share/applications/io.github.thevolecitor.beatboss.desktop
-      - install -Dm644 flatpak/io.github.thevolecitor.beatboss.metainfo.xml /app/share/metainfo/io.github.thevolecitor.beatboss.metainfo.xml
+      - install -Dm644 io.github.thevolecitor.beatboss.metainfo.xml /app/share/metainfo/io.github.thevolecitor.beatboss.metainfo.xml
       - install -Dm644 assets/icon.png /app/share/icons/hicolor/512x512/apps/io.github.thevolecitor.beatboss.png
     sources:
       - type: git
         url: https://github.com/TheVolecitor/BeatBoss.git
         commit: aad2bcce2a6f93f441248f052dfe5b7816ebceb7
+      - type: file
+        path: io.github.thevolecitor.beatboss.metainfo.xml
       - generated/sources/pubspec.json
     modules:
       - generated/modules/flutter-sdk-3.50.4.json
